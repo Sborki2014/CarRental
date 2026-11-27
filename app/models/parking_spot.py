@@ -10,6 +10,6 @@ class ParkingSpot(Base):
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     address: Mapped[str] = mapped_column(String(100), nullable=False)
     lat: Mapped[float] = mapped_column(Double, nullable=False)
-    let: Mapped[float] = mapped_column(Double, nullable=False)
+    lng: Mapped[float] = mapped_column(Double, nullable=False)
 
     cars: Mapped[List['Car']] = relationship(back_populates='parking_spot')
