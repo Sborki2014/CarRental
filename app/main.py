@@ -4,8 +4,11 @@ from contextlib import asynccontextmanager
 from app.config import settings
 from app.database import engine
 from app.models import Base
+from app.routers import auth
 
 from app.models import role, user, parking_spot, car, booking
+
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -19,6 +22,10 @@ async def lifespan(app: FastAPI):
     print("--- Сервер останавливается ---")
 
 app = FastAPI(title='CarRental API', version='0.1.0', lifespan=lifespan)
+
+# Подключение маршрутизаторов
+app.include_router(auth.router)
+
 
 @app.get('/health')
 async def health():
