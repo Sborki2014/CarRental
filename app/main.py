@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from app.config import settings
 from app.database import engine
 from app.models import Base
-from app.routers import auth
+from app.routers import auth, cars, spots
 
 from app.models import role, user, parking_spot, car, booking
 
@@ -25,7 +25,8 @@ app = FastAPI(title='CarRental API', version='0.1.0', lifespan=lifespan)
 
 # Подключение маршрутизаторов
 app.include_router(auth.router)
-
+app.include_router(cars.router)
+app.include_router(spots.router)
 
 @app.get('/health')
 async def health():
