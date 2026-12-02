@@ -67,4 +67,20 @@ async def get_current_user(
         raise credentials_exception
     return user
 
-    
+
+from app.models.role import Role
+
+async def get_current_admin(
+        current_user: User = Depends(get_current_user),
+        db: AsyncSession = Depends(get_db)
+) -> User:
+    '''Поиск роли пользователя в базе'''
+    result = await db.execute(select(Role).where(Role.id == current_user.role_id))
+    role = result.scalars().first()
+
+    if not role or role.role != 'admin':
+        raise HTTPException(
+            status_code = status.HTTP_403_FORBIDDEN,
+            detail = 'Недостаточно прав. Требуется роль администратора'
+        )
+    return current_user

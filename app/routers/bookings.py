@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_
+from typing import List
+from sqlalchemy.orm import selectinload
 
 from app.database import get_db
 from app.models.booking import Booking
@@ -77,3 +79,49 @@ async def create_booking(
     final_booking = result.scalars().first()
     
     return final_booking
+
+
+
+@router.get('/my', response_model=List[BookingResponse])
+async def get_my_bookings(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    '''Поиск брони только для текущего пользователя'''
+    result = await db.execute(
+        select(Booking)
+        .options(selectinload(Booking.car).selectinload(Car.parking_spot))
+        .where(Booking.user_id == current_user.id)
+        .order_by(Booking.start_date.desc())
+    )
+    return result.scalars().all()
+
+
+
+@router.delete('/{booking_id}', status_code=204)
+async def cancel_booking(
+    booking_id: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    '''Поиск брони'''
+    result = await db.execute(select(Booking).where(Booking.id == booking_id))
+    booking = result.scalars().first()
+
+    if not booking:
+        raise HTTPException(status_code = 404, detail = 'Бронь не найдена')
+
+    '''Проверка: Эта бронь текущего пользователя (или админа)'''
+    if booking.user_id != current_user.id:
+        raise HTTPException(status_code = 403, detail = 'Вы не можете отменить чужую бронь')
+
+    '''Возвращение машине статус available'''
+    car_result = await db.execute(select(Car).where(Car.id == booking.car_id))
+    car = car_result.scalars().first()
+    if car:
+        car.status = 'available'
+
+    '''Меняем статус брони на cancelled'''
+    booking.status = 'cancelled'
+    await db.commit()
+    return None

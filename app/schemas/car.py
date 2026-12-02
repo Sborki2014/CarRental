@@ -15,3 +15,10 @@ class CarResponse(BaseModel):
 
     class Config:
         form_attributes = True
+
+class CarCreate(BaseModel):
+    brand: str
+    model: str
+    plate_number: str
+    price_per_day: float
+    parking_spot_id: int
