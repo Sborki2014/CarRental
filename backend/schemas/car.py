@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 from typing import Optional
-from app.schemas.parking_spot import ParkingSpotResponse
+from schemas.parking_spot import ParkingSpotResponse
 
 class CarResponse(BaseModel):
     id: int

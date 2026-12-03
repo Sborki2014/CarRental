@@ -1,7 +1,7 @@
 from sqlalchemy import String, ForeignKey, func, DateTime, Date
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from datetime import datetime, date
-from app.models import Base
+from models import Base
 
 class Booking(Base):
     __tablename__ = 'bookings'

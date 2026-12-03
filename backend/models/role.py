@@ -1,7 +1,7 @@
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from typing import List
-from app.models import Base
+from models import Base
 
 class Role(Base):
     __tablename__ = 'roles'

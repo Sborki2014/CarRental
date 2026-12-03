@@ -9,9 +9,9 @@ from typing import Optional
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 
-from app.config import settings
-from app.database import get_db
-from app.models.user import User
+from config import settings
+from database import get_db
+from models.user import User
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 
@@ -68,7 +68,7 @@ async def get_current_user(
     return user
 
 
-from app.models.role import Role
+from models.role import Role
 
 async def get_current_admin(
         current_user: User = Depends(get_current_user),

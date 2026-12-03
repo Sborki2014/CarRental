@@ -5,13 +5,13 @@ from sqlalchemy.orm import selectinload
 from typing import List, Optional
 from datetime import date
 
-from app.database import get_db
-from app.models.car import Car
-from app.models.user import User
-from app.models.booking import Booking
-from app.schemas.car import CarResponse, CarCreate
-from app.auth import get_current_admin
-from app.models.parking_spot import ParkingSpot
+from database import get_db
+from models.car import Car
+from models.user import User
+from models.booking import Booking
+from schemas.car import CarResponse, CarCreate
+from auth import get_current_admin
+from models.parking_spot import ParkingSpot
 
 router = APIRouter(prefix='/cars', tags=['Cars'])
 

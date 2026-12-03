@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
-from app.database import get_db
-from app.models.parking_spot import ParkingSpot
-from app.schemas.parking_spot import ParkingSpotResponse
+from database import get_db
+from models.parking_spot import ParkingSpot
+from schemas.parking_spot import ParkingSpotResponse
 from typing import List
 
 router = APIRouter(prefix = '/spots', tags = ['Parking Spots'])

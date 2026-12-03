@@ -1,8 +1,8 @@
 from pydantic import BaseModel
 from datetime import date
 from typing import Optional
-from app.schemas.car import Optional
-from app.schemas.car import CarResponse
+from schemas.car import Optional
+from schemas.car import CarResponse
 
 class BookingCreate(BaseModel):
     car_id: int

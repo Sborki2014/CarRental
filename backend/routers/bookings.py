@@ -5,12 +5,12 @@ from typing import List
 from sqlalchemy.orm import selectinload
 from datetime import date, timedelta
 
-from app.database import get_db
-from app.models.booking import Booking
-from app.models.car import Car
-from app.models.user import User
-from app.schemas.booking import BookingCreate, BookingResponse
-from app.auth import get_current_user
+from database import get_db
+from models.booking import Booking
+from models.car import Car
+from models.user import User
+from schemas.booking import BookingCreate, BookingResponse
+from auth import get_current_user
 
 router = APIRouter(prefix='/bookings', tags=['Bookings'])
 

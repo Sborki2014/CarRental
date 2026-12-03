@@ -1,13 +1,13 @@
 import asyncio
 from sqlalchemy import select
-from app.database import async_session_maker
+from database import async_session_maker
 from passlib.context import CryptContext
 
-from app.models.role import Role
-from app.models.user import User
-from app.models.parking_spot import ParkingSpot
-from app.models.car import Car
-from app.models.booking import Booking
+from models.role import Role
+from models.user import User
+from models.parking_spot import ParkingSpot
+from models.car import Car
+from models.booking import Booking
 
 
 
