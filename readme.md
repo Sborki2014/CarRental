@@ -83,7 +83,7 @@ docker compose exec backend python seed.py
 
 | Роль | Email | Пароль |
 | :--- | :--- | :--- |
-| Администратор | test@mail.ru | 123456 |
+| Администратор | admin@carrental.ru | admin123 |
 | Клиент | Зарегистрируй нового через форму входа | — |
 
 ## Структура проекта
