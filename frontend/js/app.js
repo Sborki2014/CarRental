@@ -2,37 +2,55 @@ const { useState, useEffect, useRef } = React;
 
 // --- Компонент Карты ---
 function MapView({ cars }) {
-    const mapRef = useRef(null);
+    const mapContainerRef = useRef(null);
     const mapInstance = useRef(null);
+    const markersRef = useRef([]); // Массив для хранения маркеров, чтобы их можно было удалять
 
     useEffect(() => {
+        // Инициализация карты (только один раз)
         if (!mapInstance.current) {
-            mapInstance.current = L.map(mapRef.current).setView([55.7558, 37.6173], 11);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap'
-            }).addTo(mapInstance.current);
+            mapInstance.current = new maplibregl.Map({
+                container: mapContainerRef.current,
+                style: 'https://tiles.openfreemap.org/styles/liberty', // Бесплатный стиль от OpenFreeMap
+                center: [37.6173, 55.7558], // В MapLibre сначала долгота, потом широта
+                zoom: 11
+            });
+
+            // Добавляем элементы управления (зум и вращение)
+            mapInstance.current.addControl(new maplibregl.NavigationControl());
         }
-        mapInstance.current.eachLayer((layer) => {
-            if (layer instanceof L.Marker) mapInstance.current.removeLayer(layer);
-        });
-        
+
+        // Очищаем старые маркеры перед добавлением новых
+        markersRef.current.forEach(marker => marker.remove());
+        markersRef.current = [];
+
+        // Добавляем маркеры для машин
         cars.forEach(car => {
             if (car.parking_spot) {
                 const { lat, lng } = car.parking_spot;
-                const customIcon = L.divIcon({
-                    className: 'custom-marker',
-                    iconSize: [36, 36],
-                    iconAnchor: [18, 36],
-                    popupAnchor: [0, -36]
-                });
-                L.marker([lat, lng], { icon: customIcon })
-                    .addTo(mapInstance.current)
-                    .bindPopup(`<b>${car.brand} ${car.model}</b><br>${car.plate_number}<br>Цена: ${car.price_per_day} руб/день`);
+                
+                // Создаем DOM-элемент для маркера (в MapLibre маркеры могут быть HTML-элементами)
+                const el = document.createElement('div');
+                el.className = 'custom-marker';
+
+                // Создаем всплывающее окно
+                const popup = new maplibregl.Popup({ offset: 25 })
+                    .setHTML(`<b>${car.brand} ${car.model}</b><br>${car.plate_number}<br>Цена: ${car.price_per_day} руб/день`);
+
+                // Добавляем маркер на карту
+                const marker = new maplibregl.Marker({ element: el })
+                    .setLngLat([lng, lat])
+                    .setPopup(popup)
+                    .addTo(mapInstance.current);
+
+                markersRef.current.push(marker);
             }
         });
+
     }, [cars]);
 
-    return <div id="map" ref={mapRef}></div>;
+    // Важно: в MapLibre нужно задать высоту контейнера через CSS или атрибут style
+    return <div ref={mapContainerRef} id="map" style={{ height: '500px', width: '100%', borderRadius: '16px' }}></div>;
 }
 
 // --- Скелетон загрузки ---

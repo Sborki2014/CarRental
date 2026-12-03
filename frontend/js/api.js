@@ -16,7 +16,7 @@ async function getCars() {
     return response.json();
 }
 
-// Получить список стоянок (если понадобится)
+// Получить список стоянок
 async function getSpots() {
     const response = await fetch(`${API_URL}/spots/`);
     return response.json();
@@ -24,7 +24,6 @@ async function getSpots() {
 
 // Логин
 async function login(email, password) {
-    // FastAPI OAuth2 ожидает form-data, а не JSON
     const formData = new URLSearchParams();
     formData.append("username", email);
     formData.append("password", password);
