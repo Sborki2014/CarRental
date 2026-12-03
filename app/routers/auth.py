@@ -12,7 +12,7 @@ router = APIRouter(prefix='/auth', tags=['Authentication'])
 
 @router.post('/register', response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 async def register(user_data: UserCreate, db: AsyncSession = Depends(get_db)):
-    '''Проверка: не занят ли email'''
+    # Проверка: не занят ли email
     result = await db.execute(select(User).where(User.email == user_data.email))
     if result.scalars().first():
         raise HTTPException(
@@ -20,7 +20,7 @@ async def register(user_data: UserCreate, db: AsyncSession = Depends(get_db)):
             detail = 'Пользователь с таким email уже существует'
         )
 
-    '''Находим роль "client" (по умолчанию все новые юзеры - клиенты)'''
+    # Находим роль "client" (по умолчанию все новые юзеры - клиенты)
     role_result = await db.execute(select(Role).where(Role.role == 'client'))
     client_role = role_result.scalars().first()
 
@@ -30,7 +30,7 @@ async def register(user_data: UserCreate, db: AsyncSession = Depends(get_db)):
             detail = 'Роль "client" не найдена в базе. Рекомендую запустить seed.py'
         )
 
-    '''Хеширование пароля и создание пользователя'''
+    # Хеширование пароля и создание пользователя
     hashed_password = get_password_hash(user_data.password)
     new_user = User(
         email = user_data.email,
@@ -50,11 +50,11 @@ async def login(
     form_data: OAuth2PasswordRequestForm = Depends(),
     db: AsyncSession = Depends(get_db)
 ):
-    '''Поиск пользователя по email'''
+    # Поиск пользователя по email
     result = await db.execute(select(User).where(User.email == form_data.username))
     user = result.scalars().first()
 
-    '''Проверка пароля'''
+    # Проверка пароля
     if not user or not verify_password(form_data.password, user.password_hash):
         raise HTTPException(
             status_code = status.HTTP_401_UNAUTHORIZED,
@@ -62,11 +62,11 @@ async def login(
             headers = {'WWW-Authenticate': 'Bearer'},
         )
 
-    '''Получаем роль пользователя чтобы зашить ее в токен'''
+    # Получаем роль пользователя чтобы зашить ее в токен
     role_result = await db.execute(select(Role).where(Role.id == user.role_id))
     role = role_result.scalars().first()
 
-    '''Создание JWT-токена'''
+    # Создание JWT-токена
     access_token = create_access_token(
         data = {
             'sub': str(user.id),
@@ -74,5 +74,5 @@ async def login(
         }
     )
 
-    '''Возвращение токена'''
+    # Возвращение токена
     return {'access_token': access_token, 'token_type': 'bearer'}

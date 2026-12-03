@@ -20,15 +20,15 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 pwd_context = CryptContext(schemes=['bcrypt'], deprecated='auto')
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    '''Проверка: совпадает ли введеный пароль с хешем из базы'''
+    # Проверка: совпадает ли введеный пароль с хешем из базы
     return pwd_context.verify(plain_password, hashed_password)
 
 def get_password_hash(password: str) -> str:
-    '''Превращаем пароль в хеш для сохранения в базе'''
+    # Превращаем пароль в хеш для сохранения в базе
     return pwd_context.hash(password)
 
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
-    '''Создание JwT-токена с данными пользователя'''
+    # Создание JwT-токена с данными пользователя
     to_encode = data.copy()
     if expires_delta:
         expire = datetime.now(timezone.utc) + expires_delta
@@ -60,7 +60,7 @@ async def get_current_user(
 
 
 
-    '''Ищем пользователя в базе'''
+    # Ищем пользователя в базе
     result = await db.execute(select(User).where(User.id == user_id))
     user = result.scalars().first()
     if user is None:
@@ -74,7 +74,7 @@ async def get_current_admin(
         current_user: User = Depends(get_current_user),
         db: AsyncSession = Depends(get_db)
 ) -> User:
-    '''Поиск роли пользователя в базе'''
+    # Поиск роли пользователя в базе
     result = await db.execute(select(Role).where(Role.id == current_user.role_id))
     role = result.scalars().first()
 

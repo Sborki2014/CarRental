@@ -1,0 +1,314 @@
+:root {
+            --primary-orange: #ff6b35;
+            --primary-orange-hover: #e85a24;
+            --primary-blue: #007ea7;
+            --primary-blue-hover: #006587;
+            --bg-color: #f4f7f6;
+            --text-dark: #1a1a2e;
+            --text-light: #ffffff;
+            --text-gray: #666;
+            --card-bg: #ffffff;
+            --border-radius: 16px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Шапка */
+        .header {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { font-size: 26px; font-weight: 700; display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; }
+        .logo span { color: var(--primary-orange); }
+        
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Кнопки */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 15px;
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 126, 167, 0.3);
+        }
+
+        .btn.active {
+            background-color: var(--primary-orange);
+            box-shadow: 0 6px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-danger { background-color: #e74c3c; }
+        .btn-danger:hover { background-color: #c0392b; box-shadow: 0 6px 15px rgba(231, 76, 60, 0.3); }
+
+        .btn-success {
+            background-color: var(--primary-orange);
+            width: 100%;
+        }
+        .btn-success:hover { background-color: var(--primary-orange-hover); }
+
+        /* Форма входа */
+        .login-form {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            max-width: 450px;
+            margin: 80px auto;
+            text-align: center;
+            border-top: 5px solid var(--primary-orange);
+        }
+
+        .login-form h3 { margin-bottom: 30px; font-size: 24px; color: var(--primary-blue); }
+
+        .login-form input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        /* Навигация */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Карточки машин */
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .car-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-blue);
+        }
+
+        .car-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .car-card .plate {
+            background: #f0f0f0;
+            color: var(--text-gray);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .car-card .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-top: auto;
+            margin-bottom: 15px;
+        }
+
+        .car-card .price span { font-size: 15px; color: var(--text-gray); font-weight: 500; }
+
+        /* Карта */
+        #map {
+            height: 500px;
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            z-index: 1;
+            border: 1px solid #ddd;
+        }
+
+        /* Кастомная иконка маркера */
+        .custom-marker {
+            background: var(--primary-orange);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            width: 36px;
+            height: 36px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 3px solid white;
+            position: relative;
+        }
+        .custom-marker::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px; height: 10px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* Таблицы */
+        .table-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f8f9fa; color: var(--text-gray); font-weight: 600; text-align: left; padding: 15px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { padding: 15px; border-bottom: 1px solid #eee; font-size: 15px; }
+        tr:last-child td { border-bottom: none; }
+
+        /* Сообщения */
+        .message {
+            padding: 18px;
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            color: #e65100;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            font-weight: 600;
+            border-left: 6px solid var(--primary-orange);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.1);
+        }
+
+        /* Модальное окно */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 450px;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-content h3 { color: var(--primary-blue); margin-bottom: 25px; text-align: center; }
+        
+        .modal-content label { display: block; text-align: left; margin-bottom: 8px; font-weight: 500; font-size: 14px; }
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+        }
+        .modal-content input:focus { outline: none; border-color: var(--primary-blue); }
+        
+        /* Скелетон загрузки */
+        .skeleton-card {
+            height: 250px;
+            border-radius: var(--border-radius);
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        /* Футер */
+        .footer {
+            background: rgba(0, 0, 0, 0.781);
+            color: #aaa;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+            margin-top: auto;
+            border-top: 4px solid var(--primary-orange);
+        }
+        .footer p { margin-bottom: 5px; }
+        .footer a { color: var(--primary-orange); text-decoration: none; font-weight: 600; }
+        .footer a:hover { text-decoration: underline; }

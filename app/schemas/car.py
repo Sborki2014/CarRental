@@ -10,7 +10,7 @@ class CarResponse(BaseModel):
     price_per_day: float
     status: str
 
-    '''Сохранение информации о стоянке, чтобы фронтенд знал координаты'''
+    # Сохранение информации о стоянке, чтобы фронтенд знал координаты
     parking_spot: Optional[ParkingSpotResponse] = None
 
     class Config:

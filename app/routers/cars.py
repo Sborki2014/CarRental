@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, and_, or_, not_, exists
 from sqlalchemy.orm import selectinload
 from typing import List, Optional
+from datetime import date
 
 from app.database import get_db
 from app.models.car import Car
@@ -14,35 +15,33 @@ from app.models.parking_spot import ParkingSpot
 
 router = APIRouter(prefix='/cars', tags=['Cars'])
 
-@router.get('/', response_model=List[CarResponse])
+@router.get("/", response_model=List[CarResponse])
 async def get_cars(
-    status: Optional[str] = Query('available', description='Фильтр по статусу (по умолчанию "available")'),
     db: AsyncSession = Depends(get_db)
 ):
-
-    '''Selectinload нужен чтобы одним запросом подгрузить связанные стоянки'''
-    query = select(Car).options(selectinload(Car.parking_spot))
-
-    if status:
-        query = query.where(Car.status == status)
-
+    today = date.today()
+    
+    # Логика: если есть бронь, где start_date <= today <= end_date, то машина занята сейчас
+    busy_cars_subquery = (
+        select(Booking.car_id)
+        .where(
+            and_(
+                Booking.status == "active",
+                Booking.start_date <= today,
+                Booking.end_date >= today
+            )
+        )
+    )
+    
+    query = (
+        select(Car)
+        .options(selectinload(Car.parking_spot))
+        .where(Car.id.not_in(busy_cars_subquery))
+    )
+    
     result = await db.execute(query)
     cars = result.scalars().all()
     return cars
-
-
-
-@router.get('/{car_id}', response_model=CarResponse)
-async def get_car(car_id: int, db: AsyncSession = Depends(get_db)):
-    '''selectinload обязателен иначе parking_spot будет None'''
-    query = select(Car).options(selectinload(Car.parking_spot)).where(Car.id == car_id)
-    result = await db.execute(query)
-    car = result.scalars().first()
-
-    if not car:
-        raise HTTPException(status_code=404, detail='Машина не найдена')
-    
-    return car
 
 
 
@@ -52,7 +51,7 @@ async def create_car(
     db: AsyncSession = Depends(get_db),
     admin: User = Depends(get_current_admin)
 ):
-    '''Проверка: Существует ли стоянка'''
+    # Проверка: Существует ли стоянка
     spot_result = await db.execute(select(ParkingSpot).where(ParkingSpot.id == car_data.parking_spot_id))
     if not spot_result.scalars().first():
         raise HTTPException(status_code = 404, detail = 'Стоянка не найдена')
@@ -61,7 +60,7 @@ async def create_car(
     db.add(new_car)
     await db.commit()
 
-    '''Подгружаем стоянку для ответа'''
+    # Подгружаем стоянку для ответа
     result = await db.execute(
         select(Car).options(selectinload(Car.parking_spot)).where(Car.id == new_car.id)
     )
@@ -75,13 +74,13 @@ async def delete_car(
     db: AsyncSession = Depends(get_db),
     admin: User = Depends(get_current_admin)
 ):
-    '''Поиск машины'''
+    # Поиск машины
     result = await db.execute(select(Car).where(Car.id == car_id))
     car = result.scalars().first()
     if not car:
         raise HTTPException(status_code = 404, detail = 'Машина не найдена')
 
-    '''Проверка: Есть ли активные брони на эту машину'''
+    # Проверка: Есть ли активные брони на эту машину
     booking_result = await db.execute(
         select(Booking).where(Booking.car_id == car_id, Booking.status == 'active')
     )
